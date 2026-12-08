@@ -2,6 +2,6 @@ require "language_pack/base"
 
 module LanguagePack
   class LanguagePack::Base
-    BUILDPACK_VERSION = "v368"
+    BUILDPACK_VERSION = "v369"
   end
 end

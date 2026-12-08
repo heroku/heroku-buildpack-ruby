@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+
+## [v369] - 2026-12-08
+
 - Ruby binaries for Heroku-22 are now downloaded from the same S3 bucket prefix as for newer stacks. [#1795](https://github.com/heroku/heroku-buildpack-ruby/pull/1795)
 
 ## [v368] - 2026-11-19
@@ -1999,7 +2002,8 @@ Bugfixes:
 * Change gem detection to use lockfile parser
 * use `$RACK_ENV` when thin is detected for rack apps
 
-[unreleased]: https://github.com/heroku/heroku-buildpack-ruby/compare/v368...main
+[unreleased]: https://github.com/heroku/heroku-buildpack-ruby/compare/v369...main
+[v369]: https://github.com/heroku/heroku-buildpack-ruby/compare/v368...v369
 [v368]: https://github.com/heroku/heroku-buildpack-ruby/compare/v367...v368
 [v367]: https://github.com/heroku/heroku-buildpack-ruby/compare/v366...v367
 [v366]: https://github.com/heroku/heroku-buildpack-ruby/compare/v365...v366
