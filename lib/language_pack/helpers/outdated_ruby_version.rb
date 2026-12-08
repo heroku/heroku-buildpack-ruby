@@ -7,8 +7,7 @@
 #   ruby_version = LanguagePack::RubyVersion.from_gemfile_lock(ruby: gemfile_lock.ruby)
 #   outdated = LanguagePack::Helpers::OutdatedRubyVersion.new(
 #     current_ruby_version: ruby_version,
-#     fetcher: LanguagePack::Fetcher.new(LanguagePack::Base::VENDOR_URL, stack: "heroku-22")
-#     fetcher: LanguagePack::Fetcher.new(LanguagePack::Base::VENDOR_URL, stack: "heroku-22", arch: "amd64")
+#     fetcher: LanguagePack::Fetcher.new(LanguagePack::Base::VENDOR_URL, stack: "heroku-24", arch: "amd64")
 #   )
 #
 #   outdated.call
