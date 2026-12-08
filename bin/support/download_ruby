@@ -28,14 +28,10 @@ curl_retry_on_18() {
 ruby_url() {
   local stack=$1
   local version=$2
+  local arch
 
-  if [ "$stack" == "heroku-22" ]; then
-    echo "${BUILDPACK_VENDOR_URL:-https://heroku-buildpack-ruby.s3.dualstack.us-east-1.amazonaws.com}/$stack/ruby-$version.tgz"
-  else
-    local arch
-    arch=$(dpkg --print-architecture)
-    echo "${BUILDPACK_VENDOR_URL:-https://heroku-buildpack-ruby.s3.dualstack.us-east-1.amazonaws.com}/$stack/$arch/ruby-$version.tgz"
-  fi
+  arch=$(dpkg --print-architecture)
+  echo "${BUILDPACK_VENDOR_URL:-https://heroku-buildpack-ruby.s3.dualstack.us-east-1.amazonaws.com}/$stack/$arch/ruby-$version.tgz"
 }
 
 # Pull ruby version out of buildpack.toml to be used with bootstrapping

@@ -18,11 +18,7 @@ class LanguagePack::Installers::HerokuRubyInstaller
   end
 
   def self.fetcher(amd_only_stacks:, stack:, arch:)
-    if amd_only_stacks.include?(stack)
-      LanguagePack::Fetcher.new(BASE_URL, stack: stack)
-    else
-      LanguagePack::Fetcher.new(BASE_URL, stack: stack, arch: arch)
-    end
+    LanguagePack::Fetcher.new(BASE_URL, stack: stack, arch: arch)
   end
 
   def install(ruby_version, install_dir)

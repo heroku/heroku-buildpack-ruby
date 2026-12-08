@@ -25,11 +25,8 @@ class LanguagePack::Helpers::DownloadPresence
     @fetchers = []
     @threads = []
     @stacks.each do |stack|
-      @fetchers << if amd_only_stacks.include?(stack)
-        LanguagePack::Fetcher.new(LanguagePack::Base::VENDOR_URL, stack: stack)
-      else
+      @fetchers <<
         LanguagePack::Fetcher.new(LanguagePack::Base::VENDOR_URL, stack: stack, arch: arch)
-      end
     end
   end
 
