@@ -19,15 +19,11 @@ class LanguagePack::Helpers::DownloadPresence
   # heroku-22, heroku-24, and heroku-26 have identical ruby versions supported
   STACKS = ["heroku-22", "heroku-24", "heroku-26"]
 
-  def initialize(file_name:, arch:, amd_only_stacks:, stacks: STACKS)
+  def initialize(file_name:, arch:, stacks: STACKS)
     @file_name = file_name
     @stacks = stacks
-    @fetchers = []
     @threads = []
-    @stacks.each do |stack|
-      @fetchers <<
-        LanguagePack::Fetcher.new(LanguagePack::Base::VENDOR_URL, stack: stack, arch: arch)
-    end
+    @fetchers = @stacks.map { |stack| LanguagePack::Fetcher.new(LanguagePack::Base::VENDOR_URL, stack: stack, arch: arch) }
   end
 
   def supported_stack?(current_stack:)

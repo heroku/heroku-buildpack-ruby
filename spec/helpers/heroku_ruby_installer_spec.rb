@@ -3,7 +3,6 @@ require "spec_helper"
 describe LanguagePack::Installers::HerokuRubyInstaller do
   def installer(app_path:, report: HerokuBuildReport::GLOBAL, env: {})
     LanguagePack::Installers::HerokuRubyInstaller.new(
-      amd_only_stacks: LanguagePack::Base::AMD_ONLY_STACKS,
       stack: "heroku-24",
       arch: "amd64",
       app_path: app_path,
@@ -105,7 +104,6 @@ describe LanguagePack::Installers::HerokuRubyInstaller do
           env = {"PATH" => "priorpath"}
 
           LanguagePack::Installers::HerokuRubyInstaller.new(
-            amd_only_stacks: LanguagePack::Base::AMD_ONLY_STACKS,
             stack: "heroku-24",
             arch: "arm64",
             app_path: dir,

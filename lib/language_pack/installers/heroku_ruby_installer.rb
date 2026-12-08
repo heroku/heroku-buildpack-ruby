@@ -10,14 +10,14 @@ class LanguagePack::Installers::HerokuRubyInstaller
 
   attr_reader :fetcher, :environment
 
-  def initialize(stack:, amd_only_stacks:, arch:, app_path:, env:, report: HerokuBuildReport::GLOBAL)
+  def initialize(stack:, arch:, app_path:, env:, report: HerokuBuildReport::GLOBAL)
     @report = report
     @environment = env
     @app_path = Pathname.new(app_path).expand_path
-    @fetcher = self.class.fetcher(amd_only_stacks: amd_only_stacks, stack: stack, arch: arch)
+    @fetcher = self.class.fetcher(stack: stack, arch: arch)
   end
 
-  def self.fetcher(amd_only_stacks:, stack:, arch:)
+  def self.fetcher(stack:, arch:)
     LanguagePack::Fetcher.new(BASE_URL, stack: stack, arch: arch)
   end
 
