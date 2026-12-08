@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Ruby binaries for heroku-22 are now downloaded with architecture in the S3 slug. [1795](https://github.com/heroku/heroku-buildpack-ruby/pull/1795)
 
 ## [v368] - 2026-11-19
 
