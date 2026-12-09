@@ -582,8 +582,29 @@ class LanguagePack::Ruby < LanguagePack::Base
 
   # vendors binaries into the slug
   def install_binaries
-    binaries.each { |binary| install_binary(binary) }
+    installed = binaries
+    installed.each { |binary| install_binary(binary) }
     Dir["bin/*"].each { |path| run("chmod +x #{path}") }
+
+    LanguagePack::Helpers::JsBuildReport.call(
+      app_path: app_path,
+      bundler: bundler,
+      report: @report,
+      node_source: binary_source(node_js_preinstalled?, installed, /^node-/),
+      yarn_source: binary_source(yarn_preinstalled?, installed, /^yarn-/)
+    )
+  end
+
+  # Where a JS binary used during the build came from, for the build report
+  # @return [String] `nodejs_buildpack`, `ruby_buildpack`, or `none`
+  def binary_source(preinstalled, installed, pattern)
+    if preinstalled
+      "nodejs_buildpack"
+    elsif installed.any? { |binary| pattern.match?(binary) }
+      "ruby_buildpack"
+    else
+      "none"
+    end
   end
 
   # vendors individual binary into the slug
