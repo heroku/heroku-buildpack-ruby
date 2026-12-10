@@ -586,25 +586,14 @@ class LanguagePack::Ruby < LanguagePack::Base
     installed.each { |binary| install_binary(binary) }
     Dir["bin/*"].each { |path| run("chmod +x #{path}") }
 
-    LanguagePack::Helpers::JsBuildReport.call(
+    # Versions are only reported when we installed the tool; `heroku/nodejs` reports its own
+    LanguagePack::Helpers::JsBuildReport.new(
       app_path: app_path,
       bundler: bundler,
       report: @report,
-      node_source: binary_source(node_js_preinstalled?, installed, /^node-/),
-      yarn_source: binary_source(yarn_preinstalled?, installed, /^yarn-/)
-    )
-  end
-
-  # Where a JS binary used during the build came from, for the build report
-  # @return [String] `nodejs_buildpack`, `ruby_buildpack`, or `none`
-  def binary_source(preinstalled, installed, pattern)
-    if preinstalled
-      "nodejs_buildpack"
-    elsif installed.any? { |binary| pattern.match?(binary) }
-      "ruby_buildpack"
-    else
-      "none"
-    end
+      node_version: (installed.any? { |binary| binary.start_with?("node-") }) ? @node_installer.version : nil,
+      yarn_version: (installed.any? { |binary| binary.start_with?("yarn-") }) ? @yarn_installer.version : nil
+    ).call
   end
 
   # vendors individual binary into the slug
