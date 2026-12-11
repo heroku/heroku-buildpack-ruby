@@ -7,14 +7,12 @@ describe LanguagePack::Helpers::JsBuildReport do
     end
   end
 
-  def report_for(app_path:, gems: {}, node_version: nil, yarn_version: nil)
+  def report_for(app_path:, gems: {})
     report = HerokuBuildReport.dev_null
     described_class.new(
       app_path: app_path,
       bundler: fake_bundler(gems),
-      report: report,
-      node_version: node_version,
-      yarn_version: yarn_version
+      report: report
     ).call
     report.data
   end
@@ -23,7 +21,7 @@ describe LanguagePack::Helpers::JsBuildReport do
     data.select { |key, _| key.start_with?("js.") }
   end
 
-  it "captures asset gems, the lockfile, packageManager, and installed versions" do
+  it "captures asset gems, the lockfile, and packageManager" do
     Dir.mktmpdir do |app_dir|
       app_path = Pathname(app_dir)
       app_path.join("package.json").write({packageManager: "yarn@1.22.22"}.to_json)
@@ -31,9 +29,7 @@ describe LanguagePack::Helpers::JsBuildReport do
 
       data = report_for(
         app_path: app_path,
-        gems: {"jsbundling-rails" => "1.3.1", "propshaft" => "1.1.0"},
-        node_version: "24.11.0",
-        yarn_version: "1.22.22"
+        gems: {"jsbundling-rails" => "1.3.1", "propshaft" => "1.1.0"}
       )
 
       expect(data).to eq(
@@ -49,9 +45,7 @@ describe LanguagePack::Helpers::JsBuildReport do
         "gem.sprockets_version" => nil,
         "gem.propshaft_version" => "1.1.0",
         "js.lockfile" => "yarn",
-        "js.package_manager_request" => "yarn@1.22.22",
-        "js.node_version" => "24.11.0",
-        "js.yarn_version" => "1.22.22"
+        "js.package_manager_request" => "yarn@1.22.22"
       )
     end
   end
@@ -83,8 +77,8 @@ describe LanguagePack::Helpers::JsBuildReport do
   it "ignores a package.json it cannot read a packageManager from" do
     Dir.mktmpdir do |app_dir|
       package_json = Pathname(app_dir).join("package.json")
-      ["{not json", "[]", {packageManager: 1}.to_json].each do |contents|
-        package_json.write(contents)
+      ["{not json", "[]", {packageManager: 1}.to_json, "{\"packageManager\":\"yarn@1\xFF\"}".b].each do |contents|
+        package_json.binwrite(contents)
 
         expect(js_keys(report_for(app_path: app_dir))).to eq({})
       end

@@ -6,7 +6,7 @@ require "pathname"
 module LanguagePack
   module Helpers
     # Records how an app's front-end assets will be built: asset gems, the JS lockfile,
-    # the package.json `packageManager` field, and the Node.js/Yarn versions we installed.
+    # and the package.json `packageManager` field. Node.js/Yarn versions are reported by their installers.
     #
     # Asset gems (jsbundling-rails, cssbundling-rails, shakapacker, vite_ruby, ...) each pick a
     # package manager themselves during `assets:precompile`, using different rules that change
@@ -17,9 +17,7 @@ module LanguagePack
     #   JsBuildReport.new(
     #     app_path: app_path,
     #     bundler: bundler,
-    #     report: report,
-    #     node_version: "24.11.0",
-    #     yarn_version: nil
+    #     report: report
     #   ).call
     class JsBuildReport
       ASSET_GEMS = %w[
@@ -43,21 +41,17 @@ module LanguagePack
         "bun" => %w[bun.lock bun.lockb]
       }.freeze
 
-      def initialize(app_path:, bundler:, report:, node_version:, yarn_version:)
+      def initialize(app_path:, bundler:, report:)
         @app_path = Pathname(app_path)
         @bundler = bundler
         @report = report
-        @node_version = node_version
-        @yarn_version = yarn_version
       end
 
       def call
         # `js.*` keys are only reported when they have a value
         js_metrics = {
           "js.lockfile" => lockfile,
-          "js.package_manager_request" => package_manager_request,
-          "js.node_version" => @node_version,
-          "js.yarn_version" => @yarn_version
+          "js.package_manager_request" => package_manager_request
         }.compact
 
         @report.capture(gem_metrics.merge(js_metrics))
@@ -79,7 +73,8 @@ module LanguagePack
 
         contents = JSON.parse(package_json.read)
         value = contents["packageManager"] if contents.is_a?(Hash)
-        value if value.is_a?(String)
+        # Invalid UTF-8 would raise when the report serializes it, failing the build
+        value if value.is_a?(String) && value.valid_encoding?
       rescue JSON::ParserError
         nil
       end

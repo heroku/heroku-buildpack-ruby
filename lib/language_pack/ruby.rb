@@ -25,8 +25,8 @@ class LanguagePack::Ruby < LanguagePack::Base
 
   def initialize(...)
     super
-    @node_installer = LanguagePack::Helpers::NodeInstaller.new(arch: @arch)
-    @yarn_installer = LanguagePack::Helpers::YarnInstaller.new
+    @node_installer = LanguagePack::Helpers::NodeInstaller.new(arch: @arch, report: @report)
+    @yarn_installer = LanguagePack::Helpers::YarnInstaller.new(report: @report)
   end
 
   def name
@@ -582,17 +582,13 @@ class LanguagePack::Ruby < LanguagePack::Base
 
   # vendors binaries into the slug
   def install_binaries
-    installed = binaries
-    installed.each { |binary| install_binary(binary) }
+    binaries.each { |binary| install_binary(binary) }
     Dir["bin/*"].each { |path| run("chmod +x #{path}") }
 
-    # Versions are only reported when we installed the tool; `heroku/nodejs` reports its own
     LanguagePack::Helpers::JsBuildReport.new(
       app_path: app_path,
       bundler: bundler,
-      report: @report,
-      node_version: (installed.any? { |binary| binary.start_with?("node-") }) ? @node_installer.version : nil,
-      yarn_version: (installed.any? { |binary| binary.start_with?("yarn-") }) ? @yarn_installer.version : nil
+      report: @report
     ).call
   end
 
