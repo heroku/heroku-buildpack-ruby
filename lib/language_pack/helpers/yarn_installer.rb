@@ -1,7 +1,8 @@
 class LanguagePack::Helpers::YarnInstaller
   attr_reader :version
 
-  def initialize
+  def initialize(report: HerokuBuildReport::GLOBAL)
+    @report = report
     # Grab latest yarn, until release practice stabilizes
     # https://github.com/yarnpkg/yarn/issues/376#issuecomment-253366910
     nodebin = LanguagePack::Helpers::Nodebin.yarn
@@ -26,5 +27,6 @@ class LanguagePack::Helpers::YarnInstaller
 
       FileUtils.cp_r(dir, name)
     end
+    @report.capture("js.yarn_version" => @version)
   end
 end

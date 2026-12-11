@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Add metric: Track front-end asset gems, JS lockfiles, `packageManager`, and the Node.js and Yarn versions installed by the buildpack
 
 ## [v369] - 2026-12-08
 
