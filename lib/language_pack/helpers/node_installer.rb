@@ -1,7 +1,8 @@
 class LanguagePack::Helpers::NodeInstaller
   attr_reader :version
 
-  def initialize(arch:)
+  def initialize(arch:, report: HerokuBuildReport::GLOBAL)
+    @report = report
     nodebin = LanguagePack::Helpers::Nodebin.node_lts(arch: arch)
     @version = nodebin["number"]
     @url = nodebin["url"]
@@ -26,5 +27,6 @@ class LanguagePack::Helpers::NodeInstaller
 
       FileUtils.mv("#{dir}/#{node_bin}", ".")
     end
+    @report.capture("js.node_version" => @version)
   end
 end
