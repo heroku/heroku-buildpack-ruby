@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+
+## [v370] - 2026-12-15
+
 - Add metric: Track front-end asset gems, JS lockfiles, `packageManager`, and the Node.js and Yarn versions installed by the buildpack
 
 ## [v369] - 2026-12-08
@@ -2003,7 +2006,8 @@ Bugfixes:
 * Change gem detection to use lockfile parser
 * use `$RACK_ENV` when thin is detected for rack apps
 
-[unreleased]: https://github.com/heroku/heroku-buildpack-ruby/compare/v369...main
+[unreleased]: https://github.com/heroku/heroku-buildpack-ruby/compare/v370...main
+[v370]: https://github.com/heroku/heroku-buildpack-ruby/compare/v369...v370
 [v369]: https://github.com/heroku/heroku-buildpack-ruby/compare/v368...v369
 [v368]: https://github.com/heroku/heroku-buildpack-ruby/compare/v367...v368
 [v367]: https://github.com/heroku/heroku-buildpack-ruby/compare/v366...v367
